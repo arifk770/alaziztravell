@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Aziz Travel Agency - Hajj, Umrah & Worldwide Visas</title>
+    <style>
+        /* Black, Deep Charcoal & Premium Gold Theme */
+        :root {
+            --gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --black: #111;
+            --card-bg: #1a1a1a;
+            --text-color: #fff;
+            --whatsapp-green: #25d366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--black);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #000;
+            border-bottom: 2px solid var(--gold);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        nav .menu a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        nav .menu a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Header */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000') no-repeat center center/cover;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+        }
+        header h1 {
+            color: var(--gold);
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        header .tagline {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-top: 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: var(--gold);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .section-desc {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        /* Services Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1max));
+            gap: 30px;
+            justify-content: center;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+        }
+        .card h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .card ul {
+            text-align: right;
+            padding-right: 20px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+        .price-tag {
+            font-size: 1.4rem;
+            color: #00ffcc;
+            font-weight: bold;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            box-sizing: border-box;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            text-align: center;
+            background-color: var(--whatsapp-green);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn:hover {
+            background-color: #1ebd54;
+        }
+
+        /* Features/Why Choose Us */
+        .features {
+            background-color: #0a0a0a;
+            padding: 50px 20px;
+            margin-top: 60px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 2px solid var(--gold);
+            text-align: center;
+            color: #777;
+        }
+        .contact-details {
+            margin-top: 15px;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; }
+            nav .menu a { margin: 0 10px; }
+            header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="menu">
+            <a href="#contact">رابطہ کریں</a>
+            <a href="#ticket-form">ٹکٹ انکوائری</a>
+            <a href="#services">خدمات</a>
+        </div>
+        <a href="#" class="logo">AL AZIZ TRAVELS</a>
+    </nav>
+
+    <!-- Hero Header -->
+    <header>
+        <h1>العزیز ٹریول اینڈ ٹورازم ایجنسی</h1>
+        <div class="tagline">Hajj, Umrah & International Visa Consultants — Approved Sub-Agent Market Rates</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Services Section -->
+        <section id="services">
+            <h2>ہماری سروسز (Our Services)</h2>
+            <p class="section-desc">پاکستان بھر میں سب سے سستے اور مستند ہول سیل ریٹس</p>
+            
+            <div class="grid">
+                <!-- Card 1: Umrah -->
+                <div class="card">
+                    <h3>🕋 عمرہ پیکیجز (Umrah Services)</h3>
+                    <ul>
+                        <li>منظور شدہ الیکٹرانک عمرہ ویزا (eVisa)</li>
+                        <li>مکہ اور مدینہ میں قریبی ہوٹل بکنگ</li>
+                        <li>سعودی ٹرانسپورٹ (BRN) اور عمرہ پرمٹ</li>
+                        <li>پاسپورٹ کی میعاد کم از کم 6 ماہ لازمی ہے</li>
+                    </ul>
+                    <div class="price-tag">B2B ہول سیل ریٹس</div>
+                    <a href="https://wa.me/923442958316?text=Assalam-o-Alaikum, Mujhe Umrah Visa/Package ki details chahiye." target="_blank" class="btn">WhatsApp انکوائری</a>
+                </div>
+
+                <!-- Card 2: Dubai Tourist Visa -->
+                <div class="card">
+                    <h3>🇦🇪 دبئی ٹورسٹ ویزا (Dubai Visas)</h3>
+                    <ul>
+                        <li>30 دن اور 60 دن کا سنگل انٹری ویزا</li>
+                        <li>پروسیسنگ ٹائم: صرف 24 سے 48 گھنٹے</li>
+                        <li>مطلوبہ کاغذات: پاسپورٹ، شناختی کارڈ، سفید پس منظر والی تصویر</li>
+                        <li>ایئرپورٹ کلیئرنس کے لیے شو منی اور ریٹرن ٹکٹ لازمی ہے</li>
+                    </ul>
+                    <div class="price-tag">بہترین مارکیٹ ریٹ</div>
+                    <a href="https://wa.me/923442958316?text=Assalam-o-Alaikum, Mujhe Dubai 30/60 Days Visa ki details chahiye." target="_blank" class="btn">WhatsApp انکوائری</a>
+                </div>
+
+                <!-- Card 3: Air Ticketing -->
+                <div class="card">
+                    <h3>✈️ ائیر ٹکٹنگ (Air Ticketing)</h3>
+                    <ul>
+                        <li>تمام بین الاقوامی اور ملکی ائیر لائنز کی ٹکٹیں</li>
+                        <li>PIA, Airblue, FlyDubai, Saudia, Qatar Airways وغیرہ</li>
+                        <li>سستے ترین ریٹس اور کنفرم سیٹ بکنگ</li>
+                    </ul>
+                    <div class="price-tag">دستیاب ٹکٹس</div>
+                    <a href="#ticket-form" class="btn" style="background-color: var(--gold); color: #000;">ٹکٹ بک کریں</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ticket Enquiry Form Section -->
+        <section id="ticket-form" class="booking-form">
+            <h2>✈️ فلائٹ ٹکٹ انکوائری فارم</h2>
+            <p class="section-desc" style="margin-bottom: 20px;">اپنی مطلوبہ فلائٹ کی تفصیلات درج کریں، یہ ڈیٹا سیدھا ہمارے واٹس ایپ پر موصول ہوگا</p>
+            
+            <form id="enquiryForm">
+                <div class="form-group">
+                    <label>:کہاں سے روانہ ہونا ہے (From)</label>
+                    <input type="text" id="fromDest" placeholder="مثال کے طور پر: Lahore, Islamabad, Karachi" required>
+                </div>
+                <div class="form-group">
+                    <label>:کہاں جانا ہے (To Destination)</label>
+                    <input type="text" id="toDest" placeholder="مثال کے طور پر: Dubai, Jeddah, Riyadh" required>
+                </div>
+                <div class="form-group">
+                    <label>:سفر کی تاریخ (Departure Date)</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+                <div class="form-group">
+                    <label>:ائیر لائن کی ترجیح (Preferred Airline)</label>
+                    <select id="airline">
+                        <option value="Any Airline">کوئی بھی ائیر لائن (سب سے سستی)</option>
+                        <option value="PIA">PIA</option>
+                        <option value="Airblue">Airblue</option>
+                        <option value="FlyDubai">FlyDubai</option>
+                        <option value="Saudi Airlines">Saudi Airlines</option>
+                    </select>
+                </div>
+                <button type="button" onclick="sendToWhatsApp()" class="btn">واٹس ایپ پر تفصیلات بھیجیں 🚀</button>
+            </form>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="features">
+            <h2>العزیز ٹریول ایجنسی کا انتخاب کیوں کریں؟</h2>
+            <p class="section-desc" style="margin-bottom: 10px;">🛡️ **100% شفاف اور محفوظ لین دین:** کسٹمر کی اطمینان ہماری اولین ترجیح ہے۔</p>
+            <p class="section-desc" style="margin-bottom: 10px;">⚡ **تیز ترین پروسیسنگ:** ویزا اپلائی کرنے سے لے کر ایشو ہونے تک باقاعدہ اپڈیٹس۔</p>
+            <p class="section-desc">💸 **مناسب ترین ریٹس:** مارکیٹ کے wholesalers سے براہِ راست الحاق کی وجہ سے سستے ریٹس۔</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="booking-form" style="border-style: dashed; margin-top: 60px;">
+            <h2>📞 ہمارا پتہ اور رابطہ نمبر</h2>
+            <div class="contact-details" style="font-size: 1.2rem; line-height: 2;">
+                <p><strong>پروپرائٹر:</strong> عارف خان / عبدالماجد</p>
+                <p>📲 0344-2958316</p>
+                <p>📲 0344-3078138</p>
+                <p>📍 <strong>ایڈریس:</strong> دستی پل، پاکستان</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Al Aziz Travel Agency. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #444;">Developed for Professional Sub-Agency Setup.</p>
+    </footer>
+
+    <!-- Form JavaScript Setup -->
+    <script>
+        function sendToWhatsApp() {
+            const from = document.getElementById('fromDest').value;
+            const to = document.getElementById('toDest').value;
+            const date = document.getElementById('travelDate').value;
+            const airline = document.getElementById('airline').value;
+            
+            if(!from || !to || !date) {
+                alert("براہ کرم فارم کی تمام تفصیلات درست درج کریں۔");
+                return;
+            }
+
+            const message = `Assalam-o-Alaikum Al Aziz Travels,%0A%0AI need a flight inquiry:%0A📍 From: ${from}%0A🎯 To: ${to}%0A📅 Date: ${date}%0A✈️ Airline: ${airline}`;
+            const whatsappUrl = `https://wa.me/923442958316?text=${message}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
